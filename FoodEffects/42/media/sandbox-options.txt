@@ -1,0 +1,93 @@
+VERSION = 1,
+
+option FoodEffects.ExperimentalProteinCapacity
+{
+    type = boolean,
+    default = true,
+    page = FoodEffects,
+    translation = FoodEffects_ExperimentalProteinCapacity,
+}
+
+option FoodEffects.DedicatedProteinCapacityExperiment
+{
+    type = boolean,
+    default = false,
+    page = FoodEffects,
+    translation = FoodEffects_DedicatedProteinCapacityExperiment,
+}
+
+option FoodEffects.ProteinMinutesPerGram
+{
+    type = double,
+    min = 0.01,
+    max = 10,
+    default = 1,
+    page = FoodEffects,
+    translation = FoodEffects_ProteinMinutesPerGram,
+}
+
+option FoodEffects.ProteinDurationCapMinutes
+{
+    type = double,
+    min = 1,
+    max = 60,
+    default = 15,
+    page = FoodEffects,
+    translation = FoodEffects_ProteinDurationCapMinutes,
+}
+
+option FoodEffects.ProteinCapacityMultiplier
+{
+    type = double,
+    min = 1.01,
+    max = 1.50,
+    default = 1.25,
+    page = FoodEffects,
+    translation = FoodEffects_ProteinCapacityMultiplier,
+}
+
+option FoodEffects.ExperimentalCarbohydrateRecovery
+{
+    type = boolean,
+    default = true,
+    page = FoodEffects,
+    translation = FoodEffects_ExperimentalCarbohydrateRecovery,
+}
+
+option FoodEffects.ServerCarbohydrateRecoveryExperiment
+{
+    type = boolean,
+    default = false,
+    page = FoodEffects,
+    translation = FoodEffects_ServerCarbohydrateRecoveryExperiment,
+}
+
+option FoodEffects.CarbohydrateEndurancePerHour
+{
+    type = double,
+    min = 0.10,
+    max = 1.00,
+    default = 0.50,
+    page = FoodEffects,
+    translation = FoodEffects_CarbohydrateEndurancePerHour,
+}
+
+option FoodEffects.CarbohydrateMinutesPerGram
+{
+    type = double,
+    min = 0.10,
+    max = 5.00,
+    default = 1,
+    page = FoodEffects,
+    translation = FoodEffects_CarbohydrateMinutesPerGram,
+}
+
+option FoodEffects.CarbohydrateDurationCapMinutes
+{
+    type = double,
+    min = 1,
+    max = 60,
+    default = 15,
+    page = FoodEffects,
+    translation = FoodEffects_CarbohydrateDurationCapMinutes,
+}

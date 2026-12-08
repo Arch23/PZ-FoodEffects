@@ -63,6 +63,16 @@ project memory.
   delegation. If an override is unavailable or prohibited, inherit the parent
   configuration and explain that limitation to the human. Respect the initiating
   session's available models and higher-priority instructions.
-- Experimental instrumentation stays in `FoodEffectsDiagnostics`; production
-  gameplay remains behind the existing approval gates. Keep raw private logs
-  out of Git and review redacted diagnostic extracts before committing them.
+- Keep diagnostic instrumentation in `FoodEffectsDiagnostics`. Under FE-011,
+  approved gameplay experiments default off unless the human approves a specific
+  exception such as FE-015. Scope them to disposable saves with defined
+  restoration and stop conditions. Integrated
+  work requires defined ownership, tests, and documented failure behavior.
+  Production remains subject to FE-007 and the existing compatibility requirements.
+- Bound research to the decision it informs. State the question, existing evidence,
+  method, acceptance and stopping criteria, and fallback. Prefer a focused runtime
+  experiment when the evidence supports it. Report a conclusion, blocker, or
+  alternative within two passes. Repeat an inconclusive test only after a material
+  method change. Reviewers distinguish static, mocked, and runtime evidence.
+- Keep raw private logs out of Git and review redacted diagnostic extracts before
+  committing them.

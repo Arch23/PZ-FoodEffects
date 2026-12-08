@@ -59,6 +59,53 @@ function Diagnostics.isInInventory(player, item)
     return nil
 end
 
+function Diagnostics.mealTraceEnabled()
+    return FoodEffectsDiagnosticsConfig.mealHappiness == true and Diagnostics.side() == "single-player"
+end
+
+local mealFields = {
+    {"unhappy", "getUnhappyChange"}, {"unhappyUnmodified", "getUnhappyChangeUnmodified"},
+    {"boredom", "getBoredomChange"}, {"lipids", "getLipids"}, {"calories", "getCalories"},
+    {"proteins", "getProteins"}, {"carbohydrates", "getCarbohydrates"},
+    {"hunger", "getHungerChange"}, {"hungChange", "getHungChange"}, {"baseHunger", "getBaseHunger"},
+    {"cooked", "isCooked"}, {"burnt", "isBurnt"}, {"cookable", "isIsCookable"},
+    {"heat", "getHeat"}, {"goodHot", "isGoodHot"}, {"badCold", "isBadCold"},
+    {"age", "getAge"}, {"fresh", "isFresh"}, {"frozen", "isFrozen"}
+}
+
+local function mealComposition(item, method)
+    if not item[method] then return "unavailable" end
+    local ok, list = pcall(item[method], item)
+    if not ok then return "unavailable" end
+    if not list then return "[]" end
+    local types = {}
+    for i = 0, list:size() - 1 do types[#types + 1] = tostring(list:get(i)) end
+    return "[" .. table.concat(types, ",") .. "]"
+end
+
+function Diagnostics.mealSnapshot(item)
+    if not item then return "item=unavailable" end
+    local fields = {"type=" .. tostring(Diagnostics.call(item, "getFullType"))}
+    local food = instanceof(item, "Food")
+    for _, field in ipairs(mealFields) do
+        local value
+        if food then value = Diagnostics.call(item, field[2]) end
+        fields[#fields + 1] = field[1] .. "=" .. (value == nil and "unavailable" or tostring(value))
+    end
+    fields[#fields + 1] = "ingredients=" .. mealComposition(item, "getExtraItems")
+    fields[#fields + 1] = "spices=" .. (food and mealComposition(item, "getSpices") or "unavailable")
+    return table.concat(fields, " ")
+end
+
+function Diagnostics.mealPlayerSnapshot(player)
+    local stats = player:getStats()
+    return "worldAge=" .. tostring(Diagnostics.worldAgeHours()) ..
+        " cookingLevel=" .. tostring(player:getPerkLevel(Perks.Cooking)) ..
+        " godMode=" .. tostring(player:isGodMod()) ..
+        " playerUnhappy=" .. tostring(stats:get(CharacterStat.UNHAPPINESS)) ..
+        " playerBoredom=" .. tostring(stats:get(CharacterStat.BOREDOM))
+end
+
 function Diagnostics.playerSnapshot(player)
     if not player then return "player=nil" end
     return "username=" .. tostring(Diagnostics.call(player, "getUsername")) ..

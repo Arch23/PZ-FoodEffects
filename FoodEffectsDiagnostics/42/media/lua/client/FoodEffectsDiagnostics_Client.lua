@@ -2,16 +2,55 @@ require "FoodEffectsDiagnostics/Diagnostics"
 require "FoodEffectsDiagnostics/Config"
 FoodEffectsDiagnostics.log("client-load=true")
 
+if FoodEffectsDiagnostics.mealTraceEnabled() then
+    Events.OnFillInventoryObjectContextMenu.Add(function(playerNum, context, items)
+        local actualItems = ISInventoryPane.getActualItems(items)
+        local player = getSpecificPlayer(playerNum)
+        if #actualItems ~= 1 or not player then return end
+        context:addOption("Log meal test snapshot", actualItems[1], function(item)
+            local D = FoodEffectsDiagnostics
+            local ok, message = pcall(function()
+                return "experiment=meal-happiness operation=inspect " .. D.mealPlayerSnapshot(player) ..
+                    " meal={" .. D.mealSnapshot(item) .. "}"
+            end)
+            D.log(ok and message or "experiment=meal-happiness operation=inspect snapshot-error=true")
+        end)
+    end)
+end
+
+local function spawnSinglePlayerTestItem(player, playerNum)
+    local config = FoodEffectsDiagnosticsConfig
+    if config.spawnSinglePlayerTestItem ~= true or isClient() or isServer() or
+        getSpecificPlayer(playerNum) ~= player or player:isDead() then return end
+
+    local itemType = config.singlePlayerTestItemType
+    if type(itemType) ~= "string" or #itemType > 128 or not itemType:match("^[%w_%-]+%.[%w_%-]+$") then
+        FoodEffectsDiagnostics.log("experiment=test-items phase=single-player status=invalid-config")
+        return
+    end
+    local ok, status = pcall(function()
+        if not getScriptManager():FindItem(itemType) then return "unknown-item" end
+        if not player:getInventory():AddItem(itemType) then return "add-failed" end
+        return "added"
+    end)
+    FoodEffectsDiagnostics.log("experiment=test-items phase=single-player itemType=" .. itemType ..
+        " status=" .. (ok and status or "add-error"))
+end
+
 -- Diagnostic world context menu; only enabled probes appear.
 local function diagnosticMenu(playerNum, context, worldobjects, test)
     if test and ISWorldObjectContextMenu.Test then return true end
     local config = FoodEffectsDiagnosticsConfig
-    if not (config.capacity or config.moodle or config.persistenceTransport or config.offlineExpiry or (config.pairedMealSnapshot and isClient()) or (config.giveTestItems and isClient())) then return end
+    local showSPSpawn = config.spawnSinglePlayerTestItem == true and not isClient() and not isServer()
+    if not (showSPSpawn or config.capacity or config.moodle or config.persistenceTransport or config.offlineExpiry or (config.pairedMealSnapshot and isClient()) or (config.giveTestItems and isClient())) then return end
     local player = getSpecificPlayer(playerNum)
     if not player then return end
     local option = context:addOption("FoodEffects diagnostics", worldobjects, nil)
     local menu = ISContextMenu:getNew(context)
     context:addSubMenu(option, menu)
+    if showSPSpawn then
+        menu:addOption("Spawn configured test item (SP)", player, spawnSinglePlayerTestItem, playerNum)
+    end
     if config.pairedMealSnapshot and isClient() then
         menu:addOption("Compare configured meal snapshots (log)", player, function(requestingPlayer)
             sendClientCommand(requestingPlayer, "FoodEffectsDiagnostics", "mealSnapshot", {})

@@ -12,6 +12,27 @@
 
 ## Unreleased
 
+- Added an opt-in SP meal happiness capture to FoodEffectsDiagnostics. It logs recipe additions, manually inspected food states, and the character's immediate unhappiness change across completed bites. The switch is off while live validation is deferred.
+
+- Combined protein and carbohydrate timers in one FoodEffects moodle and one optional fallback panel. The multiplayer server sends both deadlines to the owning client.
+
+- Added experimental carbohydrate stamina recovery. It defaults on in single-player, and disposable Host testing uses a separate server opt-in. Verified ordinary-food carbohydrates add time to a capped bonus that applies while sitting still.
+- Extended the optional endurance trace with carbohydrate grant and recovery events and reset its periodic sample allowance after leaving rest.
+
+- Added a read-only probe for vanilla resting stamina recovery in single-player and multiplayer. Captured the disposable FE-019 runs and reset the probe to off.
+- Added read-only server and client capacity samples to the opt-in multiplayer protein trace.
+- Bind multiplayer protein-capacity food hooks at server startup and add focused server tracing for the bite callback and attribution path.
+- Added an opt-in server test for protein capacity. Single-player and the server share bite attribution, duration, and restoration rules, while multiplayer clients receive the countdown from the server.
+- Counted verified protein consumption from interrupted ordinary eating in the disposable SP capacity experiment. Completed and interrupted paths share one grant per action.
+- Enabled Experimental Protein Capacity by default in FoodEffects Sandbox settings for the disposable SP experiment. Existing saves keep their saved value.
+- Added optional Moodle Framework presentation for the SP Protein capacity effect, with a live timer in the hover tooltip and a standalone panel fallback.
+- Added a single-player Protein capacity panel that shows the active effect and remaining in-game time, including after a successful reload.
+- Matched vanilla's float rounding at the experimental SP full-consumption threshold, so small final bites can qualify when the engine consumes the remainder.
+- Added a diagnostics world-menu option to add one configured test item to the active single-player character's inventory.
+- Added full bites and consumed remainders to the experimental SP protein-capacity effect, including partial requests that vanilla resolves as full consumption.
+- Added experimental SP save/reload for the active protein-capacity deadline. Reload can reapply the saved strength once when the deadline is still active and the vanilla capacity scalar is neutral.
+- Added an opt-in `FoodEffectsDiagnostics` trace of actual single-player protein-capacity grants, deadline changes, skipped bites, and verified scalar restoration.
+- Added the standalone `FoodEffects` mod and an opt-in experimental protein-to-capacity effect for disposable single-player sessions. The FoodEffects Sandbox page configures the enable switch, duration per gram, duration cap, and capacity multiplier. The first implementation passed mocked runtime tests; live validation is pending.
 - Added a disabled-by-default diagnostic-only synthetic countdown panel with SP and targeted MP paths; mock checks and static review passed, while in-game display and lifecycle remain unverified.
 - Recorded one combined dedicated-server diagnostic: quarter-cola fluid and nutrient observations, a synthetic deadline across restart, positive-progress food cancellations, and read-only capacity samples. The non-default capacity comparison and zero-progress cancellation remain open.
 - Added a disabled-by-default dedicated-server read-only capacity and Strength observer. It refuses to run alongside enabled server mutation probes and sampled successfully in one disposable dedicated-server session.

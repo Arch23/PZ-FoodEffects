@@ -1,92 +1,51 @@
 # TODO
 
-## Current priorities
+## Build next
 
-1. Investigate capacity lifecycle and production suitability after the successful uninterrupted dedicated-server diagnostic. Save/load, disconnect, restart, removal, and safe ownership remain unverified; one successful test cannot prove them.
-2. Establish and review server-authoritative post-consumption candidates for food and partial consumption, including zero-progress cancellation and removal; separately assess fluid and legacy-bottle paths. Trace nutrition provenance and validation trade-offs without assuming server-observed values are intrinsically trustworthy.
-3. Evaluate capacity lifecycle and alternatives, effect persistence/expiry, and an effect presentation route against FE-007. Identify the smallest feasible first effect and present its mechanics, scope, validation and compatibility trade-offs for human approval.
-4. After the gate is met and the human approves a concrete slice, implement and review it, then test SP, dedicated MP, existing saves, expiry, reconnection, restart, malformed data, removal and representative nutrition-bearing third-party foods. Expand toward dietary variety, Cooking and additional effects only through approved designs.
+- [ ] **Vanilla meal happiness and seasoning.** Live run deferred until the tester is available. The focused probe is off and the disposable SP matrices are saved. Capture recipe, seasoning, heat and portion deltas before reviewing changes to Spice or lipid amplification. [Research and reproduction](research/vanilla-meal-happiness.md)
 
-## Research
+- [ ] **Remaining SP regression checks (FE-009, FE-012, FE-013, FE-022).** In a future disposable regression run, reload after expiry and check that the display stays clear. Capture a small partial request that rounds to full. Active reload and independent visual expiry passed in the shared moodle test. [Shared moodle result](TECHNICAL.md#shared-foodeffects-moodle)
+- [ ] **Interrupted ordinary bites in SP (FE-016).** The human reported a successful live cancellation in the November 30 SP run. Exact grant amount, one-grant behavior, and a cancellation with no observed consumption remain unverified in that run. [Live report](TECHNICAL.md#november-30-single-player-regression)
+- [ ] **Smallest dedicated MP slice (FE-007, FE-009, FE-011, FE-017).** Two-player Host verified ordinary partial, full and interrupted bites, separate timers, expiry restoration, and reconnect with the original deadline. Standalone dedicated validation and an active effect through orderly server restart remain open. [Two-player hosted evidence](TECHNICAL.md#two-player-hosted-consumption-and-reconnect-on-build-4223)
 
-- [x] Trace the inspected dedicated-server disconnect save ordering, player reload construction, and vanilla Strength-trait changes relevant to capacity. Full serialization, trait initialization and runtime lifecycle remain open.
-- [ ] Trace remaining capacity serialization and trait initialization paths; assess whether a disposable lifecycle test can distinguish saved scalar, reconstructed baseline, effective capacity and removal without assuming cleanup succeeded. No atomic Lua save boundary is established; review a read-only traited control and investigate debugger tooling first on a throwaway JVM (see `TECHNICAL.md`).
-- [x] Runtime-verify the read-only server capacity observer and run the combined disposable dedicated-server session; inspect the available logs and reset temporary configuration. The observer sampled before and after restart, but the pre-restart sample preceded the trait change and the scalar was default, so a matched non-default comparison remains open.
-- [x] Observe one dedicated-server quarter-cola drink and synthetic deadline across an orderly server restart. Other fluids, true zero-progress cancellation, production expiry and authoritative consumption remain unverified.
-- [x] Inspect the main player/character/moving-object save chain and scan installed class entries for direct scalar-field/setter name references; indirect persistence and post-load initialization remain unverified.
-- [x] Research a possible server-owned capacity diagnostic trigger and identify its measurement and cleanup limits; implementation, review and runtime testing remain open.
-- [x] Implement and independently review the bounded disposable-server capacity experiment and paired client observations; one uninterrupted runtime test succeeded.
-- [x] Run the controlled dedicated-server capacity experiment on a disposable server and character; compare server mutation/restoration attempts with client capacity samples and reset the diagnostic configuration afterward. Interruption, saves, restart and removal remain untested.
-- [x] Correct and independently review the diagnostic food-boundary marker: classify sampled finite changes, unchanged samples, and unknown states without claiming consumption. Runtime validation remains open.
-- [x] Run a dedicated-server diagnostic comparison of ordinary partial food, shove interruption, and full removal; zero-progress cancellation remains unverified.
-- [ ] Extend runtime testing of the diagnostic item menu beyond the successful salad kit: reconnect, invalid configuration, and partial send failure remain unverified.
-- [x] Run the SP read-only capacity and synthetic persistence preflight across a return to the main menu and reload, and verify the synthetic record after a full process restart.
-- [x] Run the synthetic world-time expiry probe across disconnect and reconnect on a standalone dedicated server with `PauseEmpty=false`. Server restart, additional characters, and production effect behavior remain untested.
-- [x] Verify one dedicated-server synthetic transport response and player record across a server restart; inspect native moodle registration member exposure from the client. Additional players, malformed records and actual moodle registration remain untested.
-- [ ] Milestone 4: run separately enabled consumption/nutrition, capacity read-only, moodle exposure, and synthetic persistence/transport probes in disposable SP and hosted/standalone MP; capture environment, debug/admin settings, and exact diagnostic revision.
-- [x] Compare player and food nutrient snapshots for quarter/half/remainder and interrupted food actions in one SP test; standalone dedicated MP, zero-progress cancellation, and broader food coverage remain open.
-- [x] Compare player and food nutrient snapshots in one hosted MP test and retest the guarded server job-progress lookup; standalone dedicated MP, zero-progress cancellation, and broader coverage remain open.
-- [ ] Run the explicitly enabled, guarded delayed carrying-capacity setter probe on a disposable character; inspect later vanilla updates, save/load, reconnect, restart, and removal before judging any production lifecycle safe. Interoperability with other capacity-altering mods is not required (FE-010).
-- [x] Run the bounded SP capacity probe on a disposable character whose scalar differs from 1.25; compare before, delayed, restoration and post-restoration samples. Save/load, interruption, removal and MP remain untested.
-- [ ] Investigate native moodle registration exposure, timing, level, rendering, icons, and dynamic tooltips; do not register an unverified type in the candidate.
-- [x] Inspect native MoodleType, per-character map, level computation and tooltip-key bodies; registry timing, icon resolution and extension viability remain open.
-- [x] Inspect native MoodleTextureSet and registry method bodies; exact initialization timing and third-party extension viability remain open.
-- [ ] Investigate whether historical unsanitized logs were exposed on any remote and propose any cleanup for human approval. Raw and redacted logs remain local and ignored; removal from the current tree does not rewrite history.
-- [x] Establish local-install evidence for item nutrition, evolved recipes, tags, and eating action.
-- [x] Run the isolated `FoodEffectsDiagnostics` mod in SP and hosted MP and capture initial food and fluid observations. A standalone dedicated server and comprehensive coverage remain untested.
-- [ ] Identify and prove a server-authoritative post-consumption hook that covers food, partial food consumption, fluid drinking, and evolved meals in SP and dedicated MP. Do not use `EventEating` or these diagnostic wrappers as a production interception point without that evidence.
-- [ ] Trace legitimate evolved-meal item-state synchronization and server-side nutrition provenance; design a focused disposable-server diagnostic. A legacy client-send branch is statically possible but no normal installed vanilla recipe reaching it was found; modern `ScoopIceCream` has server-side send sites and writes output ingredient counts after initial transfer. Identify a supported send/apply observation before attributing provenance. Exploitability and complete validation remain unverified (see `TECHNICAL.md`).
-- [x] Design and review read-only server/client snapshots for the same meal IDs after additions and reconnect; test convergence without treating client nutrition as authority or claiming packet ordering/security. Broader foods and provenance remain unverified.
-- [x] Run the paired-salad snapshot test after each ingredient and reconnect; independent server/client IDs and sampled fields matched in this case. Packet ordering and authority remain unverified.
-- [x] Run the dedicated-server salad diagnostic: request the kit, add tomato and lettuce, and eat a portion. Packet provenance and broader recipes remain unverified.
-- [ ] Search for a source-owned, reversible temporary-effect facility. Direct XP multiplier use shares a saved per-perk entry with vanilla books; inspected capacity, trait-definition and endurance-recovery paths expose no such owned modifier. Other paths remain unverified (see `TECHNICAL.md`).
-- [ ] Investigate whether a source-owned per-character calculation hook exists for capacity or endurance; direct effective/base capacity and endurance writes lack demonstrated ownership and safe cleanup. The inspected remote-player update path returns before `OnPlayerUpdate`; this does not rule out other hooks (see `TECHNICAL.md`).
-- [ ] Resume timed-action duration interposition research only if the human prioritizes that unapproved gameplay candidate; it is not a source-owned modifier API.
-- [x] Design and independently review a diagnostic duration-call observer for selected actions; runtime behavior and mod load-order effects remain unverified.
-- [x] Run duration observation for salad additions and a washing action on a disposable dedicated server and client. Call purpose, elapsed duration and cross-side identity were not logged; further work depends on gameplay direction.
-- [ ] Compare server-side nutrition validation approaches, explicitly documenting dynamic vanilla/third-party values and any proposed caps or scope trade-offs for human approval.
-- [x] Establish a local bytecode inspection tool: CFR 0.152 runs on the bundled Java 25 runtime. Inspect capacity, consumption/nutrition and moodle method bodies next.
-- [x] Inspect initial `IsoPlayer` capacity accessors, `IsoGameCharacter.Eat`, and `Nutrition` setters; cross-class capacity calculation, serialization/network paths and moodle lifecycle remain open.
-- [x] Locate `BodyDamage.UpdateStrength` capacity calculation and `PlayerDamagePacket` effective-weight field; complete packet direction/timing, save/load, execution-side and mod-interaction investigation remains open.
-- [x] Trace the server's periodic damage-sync caller and inspect player/character byte-buffer save methods; superclass/component serialization and live behavior remain open.
-- [ ] Assess and runtime-test capacity probe interruption, conflict handling and lifecycle; the delayed restoration and post-restoration observation succeeded once in SP but remain unverified in MP.
-- [ ] Runtime-verify the independently guarded server-side capacity test control and mutation in MP; the world menu and an uninterrupted mutation were observed in SP.
-- [x] Identify the dedicated-server capacity request denial: the improved diagnostic reported `capability-not-granted` for the tested account. An authorized request and MP mutation remain untested.
-- [x] Trace server disconnect save/removal ordering and prepare a separately enabled capability-guarded server probe; runtime authorization and cleanup behavior remain unverified.
-- [ ] Evaluate optional custom-moodle dependencies for installed build, compatibility, maintenance and license; human is open to a dependency but has not selected one.
-- [x] Review source-available Build 42 custom-moodle project descriptions; both identified projects describe replacement rendering, while compatibility and code-level details remain unverified.
-- [ ] Runtime-verify the independently reviewed synthetic one-shot countdown panel in SP and dedicated MP: display, player targeting, local clock estimate, expiry and cleanup. Same-record reconnect restoration and authoritative expiry require a later server-held design; a production presentation choice still requires approval.
-- [ ] Verify evolved-recipe nutrient aggregation and preservation of ingredient provenance.
+- [ ] **FoodEffects fallback panel (FE-022).** Verify that the combined panel shows both timers and removes each row independently in-game without Moodle Framework. [Mock and live evidence](TECHNICAL.md#shared-foodeffects-moodle)
 
-## Architecture
+## Work without a live game session
 
-- [ ] Investigate a configurable offline-expiry mode without compromising server authority, persistence, or existing saves; propose the alternative behavior for human approval before implementation. World-time expiry while disconnected is the approved default (FE-009).
-- [x] Establish project-scoped Codex multi-agent roles and a three-subagent concurrency cap; permissions inherit from the parent, model selection follows the working agreement, and nested delegation is prohibited by role instructions.
-- [x] Draft a conditional authoritative effect-record architecture, expiry clock, replication plan, migration/removal behavior, and duplicate-application guard. It remains blocked on consumption, player persistence/replication, and stat-surface verification.
-- [ ] Define third-party compatibility schema based on nutrition/properties/tags, with opt-in overrides only where necessary.
+- [ ] **Review approved gameplay and presentation coverage.** Run the existing mock suites, then compare their coverage with the saved-state, attribution, and presentation release checks. Add a focused regression only when the review identifies a specific gap. [Scope and evidence limits](HANDOFF.md#work-without-a-live-game-session)
 
-## Implementation
+## Evidence already available
 
-- [ ] Blocked pending verification and human review of the consumption path, effect targets, persistence/replication, and presentation. Duration stacking is approved; balance numbers and stat targets are not.
+- [x] **Verify the shared FoodEffects moodle in SP and Host (FE-022).** SP showed both timers, extension, reload, and independent expiry. The owning Host client showed both rows and kept the carb row after protein expired. [Host result](TECHNICAL.md#shared-foodeffects-moodle)
+- [x] **Observe vanilla resting endurance recovery (FE-019).** Disposable SP showed gains on the ground and during a brief chair sample. A hosted chair run showed gains on the server and owning client over the same interval, with `sitting=true` on both. The endurance trace was reset after capture. [Live evidence](TECHNICAL.md#carbohydrate-resting-recovery-feasibility)
+- [x] **Approve and implement the carbohydrate recovery experiment (FE-020, FE-021).** SP defaults on and Host retains a separate server opt-in. Sandbox settings and ordinary-food attribution passed mocked runtime tests. [Implementation](TECHNICAL.md#carbohydrate-recovery-experiment-implementation)
+- [x] **Verify the disposable carbohydrate experiment lifecycle (FE-019 through FE-021).** SP and Host verified grants and seated recovery writes. Host verified stacking to the configured cap and a client endurance rise during the server's recovery interval. SP preserved the original deadline across reload and expired at that deadline. [SP expiry evidence](TECHNICAL.md#single-player-carbohydrate-expiry-confirmed)
 
-## Testing
+- [x] Standalone experimental SP gameplay, adjustable Sandbox settings, and domain tests. The Build 42 parser loaded the descriptors. The salami run exercised adjusted settings. Actual page rendering remains an optional UI check if setup causes trouble.
+- [x] Apply and expire once in SP. Cooked salmon raised displayed capacity from 12 to 15, then returned to 12. This observation predates full-portion support.
+- [x] Stack in SP. The salami trace extended 53.12 world minutes remaining to the 60-minute cap, with the reported capacity at 15. The temporary trace was reset. The earlier bacon behavior remains unclassified.
+- [x] Observe full remainder consumption in SP and hosted MP. The immediate player nutrition gains matched the finite pre-removal remainder in the tested sequences. A standalone dedicated-server run separately observed missing or non-finite post-item readings after removal.
+- [x] Verify diagnostic player mod-data through SP main-menu reload and full process restart. On dedicated MP, a synthetic deadline survived orderly restart and a separate synthetic deadline expired as the world advanced during a disconnect.
+- [x] Verify the SP fixture, full bite, active reload and expiry. A spawned whole salami granted 22 g and 60 world minutes, restored the same deadline with about 59.86 minutes left, and restored the scalar at expiry. Both temporary switches were reset. [Live test record](TECHNICAL.md#whole-salami-reload-result-and-full-portion-rounding)
+- [x] Match FE-013's full cutoff to vanilla float arithmetic. Both the exact cutoff and a pain au chocolat remainder just inside it pass the automated regression suite. [Rounding evidence](TECHNICAL.md#whole-salami-reload-result-and-full-portion-rounding)
+- [x] Record the human's November 30 SP smoke test of partial consumption, full consumption, reload, and cancellation. All four appeared to work. [Live report](TECHNICAL.md#november-30-single-player-regression)
+- [x] Check Build 42.23 Mod Storage against current code and identifiers. FoodEffects uses player mod-data for persistence and needs no storage migration. [Compatibility review](TECHNICAL.md#build-4223-mod-storage-and-hosted-capacity)
+- [x] Verify a complete hosted partial-bite bonus and expiry on Build 42.23 in server and client capacity samples. The player reported seeing the Moodle Framework icon. [Hosted result](TECHNICAL.md#build-4223-hosted-capacity-and-expiry-verification)
+- [x] Verify hosted two-player timer separation, full and interrupted bites, and expiry at the saved deadline after an active reconnect. [Two-player hosted evidence](TECHNICAL.md#two-player-hosted-consumption-and-reconnect-on-build-4223)
+- [x] Connect the live SP panel to the actual effect deadline and verify mocked activation, stacking, expiry, reload, and local viewport placement. [Panel evidence](TECHNICAL.md#live-sp-effect-panel)
+- [x] Inspect the installed Build 42 Moodle Framework API and connect its SP moodle to the active FoodEffects deadline with mocked coverage for fallback and slot isolation. [Framework evidence](TECHNICAL.md#build-42-moodle-framework-integration)
+- [x] Observe the live FE-014 icon and countdown tooltip, and verify the effect extends and expires in logs. Reset the diagnostic switches after capture. [Live result](TECHNICAL.md#moodle-rendering-and-default-on-approval)
+- [x] Change the Experimental Protein Capacity Sandbox default to on (FE-015). Inspect the saved-value override path and retain the option to disable the effect. [Decision](DECISIONS.md)
+- [x] Observe server capacity change, client effective-capacity replication, and restoration in one uninterrupted dedicated run. Dedicated partial food, salad, and one quarter cola also have runtime evidence.
+- [x] Preserve the technical history in `TECHNICAL.md`, including source inspection, test conditions, and failed or inconclusive probes.
 
-- [x] Document SP and dedicated-server test matrix: partial eating, drinking, evolved meals, reconnect, save/load, expiry, and mod removal/reinstall.
-- [ ] Complete the test matrix: immediate cancellation without consumption, evolved meals, legacy bottles, standalone dedicated MP, third-party foods, and nutrition actually applied to the player.
+## Deferred and release checks
 
-## Compatibility
+- [ ] **Capacity lifecycle and compatibility.** Verify vanilla trait changes, interruption, existing saves, removal/reinstall, and recovery beyond the supported experimental cases before release. Disclose the competing capacity-mod limitation under FE-010. Reopen serializer internals, trait initialization, JVM debugging, or the manual capability probe only for a concrete failure the implementation cannot resolve.
+- [ ] **Food and drink coverage.** Verify interrupted and true zero-progress actions beyond the SP experiment, unusual full-use or replacement behavior, nested inventory, legacy bottles, fluids, evolved meals, and representative third-party foods, including Vanilla Foods Expanded if available. Review dynamic nutrition provenance against a concrete validation requirement. Keep the one observed salad/cola case as evidence for those cases.
+- [ ] **Persistence and presentation beyond the slice.** Verify malformed and old records, remaining save paths, removal, and relevant multiplayer lifecycle. Evaluate the optional offline-expiry mode separately from the FE-009 default. Keep native moodle internals and local harness development deferred until needed.
+- [ ] **Duration tuning.** Review shared Sandbox defaults after the live countdown and reload path is available. The longer salami settings worked for a stacking test. Shared balance changes require approval.
+- [ ] **Additional mechanics.** Calories affecting tiredness remain a candidate with an initial Build 42.23 source check. Continue variety, Cooking, meal quality, seasoning, and the proposed cook-happiness effect only through approved feature work. Food preferences, food fatigue, freshness bonuses, overeating, and food poisoning remain postponed. [Next-effect readiness](TECHNICAL.md#readiness-for-the-next-effect)
+- [ ] **Repository privacy.** Historical exposure of old log extracts remains unverified. Keep raw logs and local tools excluded. Review any remote cleanup or history rewrite separately.
 
-- [x] Remove tracked diagnostic log extracts from the current repository tree and ignore future diagnostic logs; documented findings remain. Historical/remote exposure remains a separate open question.
-- [ ] Test nutrition-bearing third-party foods and malformed/missing custom data.
-- [ ] Check availability and test a representative nutrition-bearing food mod, including the human's example Vanilla Foods Expanded if available; no compatibility is claimed before verification.
-- [ ] Document that mods altering carrying capacity may conflict if a capacity effect is adopted (FE-010).
-- [ ] Verify the diagnostic namespaced record through save/load, reconnect, server restart, client synchronization, malformed-data recovery, and mod removal/reinstallation using disposable saves.
-- [x] Add shared schema and bounded integer validation for synthetic diagnostic counters; malformed-record runtime verification remains open.
-- [x] Verify corrected diagnostic mod discovery and loading on the hosted server and client; the previous root-only candidate did not appear in the Mods menu.
-- [ ] Extend validation of action correlation, cancellation arguments, fluid snapshots, and record-before logging beyond the observed SP and hosted MP cases. Correlation IDs are process-local, not proven transaction identities.
-- [x] Retest the guarded job-progress lookup in SP and hosted MP; available progress was logged and the previously observed error pattern was absent in those captures.
-
-## Future features
-
-- [ ] Research a proposed cook happiness benefit on completing an elaborate meal: verify recipe completion, ingredient/spice provenance, server authority, duplicate prevention, and a safe temporary happiness surface; propose criteria and balance for human approval before implementation.
-- [ ] Do not start preferences, fatigue, freshness bonuses, overeating, or food poisoning without approval.
+FE-011 through FE-017 govern the disposable experiment. FE-007 remains the production gate. Follow the [evidence handoff](HANDOFF.md#evidence-handoff) when closing or reopening an item.

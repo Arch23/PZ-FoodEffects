@@ -1,6 +1,15 @@
 -- Edit only for a disposable test, then restart every participating game process.
 FoodEffectsDiagnosticsConfig = {
     consumption = false,
+    -- Temporary read-only SP capture for the vanilla meal validation.
+    mealHappiness = false,
+    -- Enable for the disposable protein multiplayer series. Requires both mods.
+    proteinCapacityTrace = false,
+    -- Trace seated endurance and the optional carbohydrate effect. Reset after FE-020 capture.
+    enduranceRecoveryTrace = false,
+    -- Disposable SP item spawn. Reset after the test.
+    spawnSinglePlayerTestItem = false,
+    singlePlayerTestItemType = "Base.Salami",
     durationObservation = false,
     evolvedRecipe = false,
     pairedMealSnapshot = false,
@@ -9,18 +18,13 @@ FoodEffectsDiagnosticsConfig = {
     offlineExpiry = false,
     -- Disposable presentation test. Enable on the client and MP server.
     syntheticPresentation = false,
-    -- Disposable test servers only. Server chooses these values and ignores
-    -- any item type or quantity sent by the client.
+    -- Enable for a disposable multiplayer test. The server chooses the fixture.
     giveTestItems = false,
     testItemType = "Base.BeefJerky",
     testItemCount = 3,
     -- Optional contiguous array of { itemType = "Module.Item", count = N }.
     -- When nil, the single-item settings above remain in use.
-    testItemKit = {
-        { itemType = "Base.Bowl", count = 1 },
-        { itemType = "Base.Tomato", count = 1 },
-        { itemType = "Base.Lettuce", count = 1 }
-    },
+    testItemKit = nil,
     capacity = false,
     -- Requires capacity=true. Disposable characters only; the probe holds
     -- a temporary scalar across ticks before attempting restoration.

@@ -1,0 +1,23 @@
+{
+    "Sandbox_FoodEffects": "FoodEffects",
+    "Sandbox_FoodEffects_ExperimentalProteinCapacity": "Experimental Protein Capacity",
+    "Sandbox_FoodEffects_ExperimentalProteinCapacity_tooltip": "Enable or disable the protein capacity effect. The dedicated server experiment also needs to be enabled for multiplayer testing.",
+    "Sandbox_FoodEffects_DedicatedProteinCapacityExperiment": "Dedicated Server Protein Capacity Test",
+    "Sandbox_FoodEffects_DedicatedProteinCapacityExperiment_tooltip": "Enable the in-development multiplayer adapter on a disposable test server.",
+    "Sandbox_FoodEffects_ProteinMinutesPerGram": "World Minutes per Gram of Protein",
+    "Sandbox_FoodEffects_ProteinMinutesPerGram_tooltip": "Each gram of protein attributed to a qualifying portion adds this many in-game minutes.",
+    "Sandbox_FoodEffects_ProteinDurationCapMinutes": "Maximum Remaining Duration (World Minutes)",
+    "Sandbox_FoodEffects_ProteinDurationCapMinutes_tooltip": "Limits the total remaining duration after adding a qualifying portion.",
+    "Sandbox_FoodEffects_ProteinCapacityMultiplier": "Carrying Capacity Scalar Multiplier",
+    "Sandbox_FoodEffects_ProteinCapacityMultiplier_tooltip": "Multiplies the vanilla capacity scalar once per active effect. Additional portions extend duration.",
+    "Sandbox_FoodEffects_ExperimentalCarbohydrateRecovery": "Experimental Carbohydrate Recovery",
+    "Sandbox_FoodEffects_ExperimentalCarbohydrateRecovery_tooltip": "Enable extra stamina recovery while sitting still. Multiplayer testing also requires the server test option.",
+    "Sandbox_FoodEffects_ServerCarbohydrateRecoveryExperiment": "Server Carbohydrate Recovery Test",
+    "Sandbox_FoodEffects_ServerCarbohydrateRecoveryExperiment_tooltip": "Enable server-side carbohydrate recovery in the disposable Host test profile.",
+    "Sandbox_FoodEffects_CarbohydrateEndurancePerHour": "Extra Endurance per World Hour",
+    "Sandbox_FoodEffects_CarbohydrateEndurancePerHour_tooltip": "Adds this amount on the 0 to 1 stamina scale per in-game hour of eligible sitting while the effect is active.",
+    "Sandbox_FoodEffects_CarbohydrateMinutesPerGram": "World Minutes per Gram of Carbohydrate",
+    "Sandbox_FoodEffects_CarbohydrateMinutesPerGram_tooltip": "Each attributed gram of carbohydrate adds this many in-game minutes.",
+    "Sandbox_FoodEffects_CarbohydrateDurationCapMinutes": "Maximum Remaining Carbohydrate Duration",
+    "Sandbox_FoodEffects_CarbohydrateDurationCapMinutes_tooltip": "Limits the remaining carbohydrate effect in in-game minutes after a qualifying portion."
+}

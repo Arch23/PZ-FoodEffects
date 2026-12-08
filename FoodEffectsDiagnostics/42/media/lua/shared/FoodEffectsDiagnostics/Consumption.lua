@@ -3,13 +3,18 @@
 -- They preserve each observed method's single return value and never alter inputs.
 require "FoodEffectsDiagnostics/Diagnostics"
 require "FoodEffectsDiagnostics/Config"
-if not FoodEffectsDiagnosticsConfig.consumption then
+local fullTrace = FoodEffectsDiagnosticsConfig.consumption == true
+local serverFoodTrace = FoodEffectsDiagnosticsConfig.proteinCapacityTrace == true and isServer()
+local mealTrace = FoodEffectsDiagnostics.mealTraceEnabled()
+if not fullTrace and not serverFoodTrace and not mealTrace then
     FoodEffectsDiagnostics.log("experiment=consumption enabled=false")
     return
 end
 require "TimedActions/ISEatFoodAction"
-require "TimedActions/ISDrinkFromBottle"
-require "TimedActions/ISDrinkFluidAction"
+if fullTrace then
+    require "TimedActions/ISDrinkFromBottle"
+    require "TimedActions/ISDrinkFluidAction"
+end
 
 local Diagnostics = FoodEffectsDiagnostics
 local actions = setmetatable({}, { __mode = "k" })
@@ -32,11 +37,27 @@ end
 -- Logging is best-effort: an unavailable diagnostic field must not interrupt vanilla.
 local function logSnapshot(self, hookName, phase, invocation, state, parent, extra, result)
     local ok, message = pcall(function()
+        if mealTrace then
+            local item = self.item
+            local player = self.character
+            local inInventory = Diagnostics.isInInventory(player, item)
+            local remaining = phase == "before" or inInventory == true
+            return "experiment=meal-happiness operation=eat phase=" .. phase ..
+                " invocation=" .. invocation .. " requested=" .. tostring(self.percentage) ..
+                " useUtensil=" .. tostring(self.useUtensil) .. " inInventory=" .. tostring(inInventory) ..
+                (result and " result=" .. result or "") .. " " .. Diagnostics.mealPlayerSnapshot(player) ..
+                " meal={" .. (remaining and Diagnostics.mealSnapshot(item) or "item=unavailable") .. "}"
+        end
         return "hook=" .. hookName .. " phase=" .. phase .. " invocation=" .. invocation ..
             " action=" .. state.id .. " depth=" .. state.depth .. " parent=" .. tostring(parent) ..
             (result and " result=" .. result or "") .. extra .. " " .. Diagnostics.actionSnapshot(self)
     end)
-    if ok then Diagnostics.log(message) else Diagnostics.log("snapshot-error hook=" .. hookName .. " phase=" .. phase) end
+    if ok then
+        Diagnostics.log(message)
+    else
+        local probe = mealTrace and "experiment=meal-happiness operation=eat " or ""
+        Diagnostics.log(probe .. "snapshot-error=true hook=" .. hookName .. " phase=" .. phase .. " invocation=" .. invocation)
+    end
 end
 
 -- These are observations, not a calculation of consumption. Requiring every
@@ -101,7 +122,8 @@ local function installWrapper(actionClass, methodName, hookName)
         local beforeAmount = Diagnostics.call(fluid, "getAmount")
         local beforeRatio = Diagnostics.call(fluid, "getFilledRatio")
         local beforeOk, beforeSnapshot = true, nil
-        local foodBoundary = hookName == "ISEatFoodAction.complete" or hookName == "ISEatFoodAction.eat"
+        local foodBoundary = not mealTrace and
+            (hookName == "ISEatFoodAction.complete" or hookName == "ISEatFoodAction.eat")
         local foodBefore = nil
         if foodBoundary then
             local captured, value = pcall(foodObservation, self)
@@ -134,8 +156,11 @@ end
 
 -- Food: complete invokes IsoGameCharacter:Eat; eat is also used by serverStop on cancellation.
 installWrapper(ISEatFoodAction, "complete", "ISEatFoodAction.complete")
+if mealTrace then return end
 installWrapper(ISEatFoodAction, "eat", "ISEatFoodAction.eat")
 installWrapper(ISEatFoodAction, "serverStop", "ISEatFoodAction.serverStop")
+
+if not fullTrace then return end
 
 -- Legacy bottles mutate thirst/container amount in drink, including the stop path.
 installWrapper(ISDrinkFromBottle, "complete", "ISDrinkFromBottle.complete")
